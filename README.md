@@ -53,7 +53,8 @@ Every setting says what it does under it. Options that do nothing on your card a
 | Map or pause menu stays blue (8 GB cards) | Fixed in 4.6; else set `stream_budget = default` in `options.ini` |
 | FSR frame generation stutters, flickers or shows black frames | **Problems → Frame generation pacing → larp**, and turn off AMD Adrenalin's global Anti-Lag for larp |
 | "memory allocation of ... bytes failed" | Set Windows' page file to "System managed" (larp needs about 11 GB) |
-| RX 5000, Vega or GTX 10 cards | Not supported: mesh shaders are needed (RX 6000 / RTX 2000 or newer) |
+| RX 5000 (RDNA 1) | Experimental: mesh shaders are emulated as compute-generated geometry; performance and compatibility may vary. |
+| Vega or GTX 10 cards | Not supported: these GPUs lack the required DXR / shader-model support. |
 
 **Reporting a bug:** in the launcher press **"Zip logs for a report"** (your Windows user name is taken out) and attach the zip to an [issue](https://github.com/iceboerg00/larp-amd/issues), with your card, driver version, CPU, RAM and the console you play as.
 
