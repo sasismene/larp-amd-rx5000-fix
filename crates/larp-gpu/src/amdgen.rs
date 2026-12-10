@@ -51,6 +51,11 @@ pub(crate) fn generation(device_id: u32) -> Option<AmdGen> {
     }
 }
 
+/// Whether the RX 5000 mesh-shader fallback applies to this device.
+pub(crate) fn rdna1_mesh_emulation(generation: Option<AmdGen>, mesh_shaders: bool) -> bool {
+    matches!(generation, Some(AmdGen::Rdna1)) && !mesh_shaders
+}
+
 /// Whether the RX 6000 workarounds go on: by the generation where the table knows the card, else
 /// (an unknown id, RDNA 1) by the driver rule, no byte offset views.
 pub(crate) fn rdna2_workarounds(generation: Option<AmdGen>, byte_offset_views: bool) -> bool {
@@ -99,6 +104,14 @@ mod tests {
         assert_eq!(generation(0x164e), None); // Ryzen 7000 desktop graphics
         assert_eq!(generation(0x7380), None);
         assert_eq!(generation(0x0000), None);
+    }
+
+    #[test]
+    fn mesh_emulation_is_limited_to_rdna1_without_native_mesh_support() {
+        assert!(rdna1_mesh_emulation(Some(AmdGen::Rdna1), false));
+        assert!(!rdna1_mesh_emulation(Some(AmdGen::Rdna1), true));
+        assert!(!rdna1_mesh_emulation(Some(AmdGen::Rdna2), false));
+        assert!(!rdna1_mesh_emulation(None, false));
     }
 
     #[test]
